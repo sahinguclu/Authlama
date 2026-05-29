@@ -90,20 +90,50 @@ authlama/
 
 ---
 
-## Self-hosting
+## Self-hosting / Deployment
 
 Authlama is entirely static — host it anywhere with zero configuration.
 
-**Cloudflare Pages / Netlify / Vercel**
-1. Fork the repository
-2. Connect to your hosting provider
-3. Deploy — no build configuration needed
+### Cloudflare Pages
 
-**Locally**
+1. Push the repo to GitHub
+2. In Cloudflare Pages dashboard, select **Vite** (framework preset)
+3. Build command: `npm run build` (default)
+4. Build output: `dist` (default)
+5. Cloudflare auto-runs `npm install` before every build
+
+### Vercel
+
+1. Import the GitHub repo in Vercel
+2. Framework preset auto-detects **Vite**
+3. Everything defaults to `npm run build` → `dist`
+4. Vercel auto-runs `npm install` before every build
+
+### Netlify
+
+1. Connect the GitHub repo in Netlify
+2. Build command: `npm run build`
+3. Publish directory: `dist`
+4. Netlify auto-runs `npm install` before every build
+
+### Any static host
+
+Build locally and upload the `dist/` folder:
+```bash
+npm install
+npm run build
+# upload dist/ to any static server
+```
+
+### Run locally
 ```bash
 npm install
 npm run dev
 ```
+
+---
+
+## Security
 
 ---
 
@@ -131,4 +161,3 @@ Free to use, copy, modify, distribute, sublicense, and sell. Attribution appreci
 Made by [Şahin Güçlü](https://github.com/sahinguclu) with ❤️
 
 [Source Code](https://github.com/sahinguclu/Authlama)
-
