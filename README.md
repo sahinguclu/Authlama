@@ -35,7 +35,7 @@ The encryption is real — AES-256-GCM via the browser's native Web Crypto API, 
 
 ## How it works
 
-Authlama is a **100% static website** — HTML, CSS, and JavaScript only. No backend. No API. No database.
+Authlama is a **100% static website** — React, TypeScript, Tailwind CSS. No backend. No API. No database. No server-side code of any kind.
 
 ### Encryption flow
 
@@ -90,6 +90,19 @@ authlama/
 
 ---
 
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Framework | React 18 + TypeScript (strict mode) |
+| Build | Vite 5 |
+| Styling | Tailwind CSS 3 (class-based dark mode) |
+| Cryptography | Web Crypto API (AES-256-GCM, PBKDF2, HMAC) |
+| QR scanning | html5-qrcode |
+| Dependencies | Zero external crypto libraries — all native browser APIs |
+
+---
+
 ## Self-hosting / Deployment
 
 Authlama is entirely static — host it anywhere with zero configuration.
@@ -126,14 +139,23 @@ npm run build
 ```
 
 ### Run locally
+
+**Prerequisites:** Node.js 18+ and npm ([download](https://nodejs.org/))
+
 ```bash
+git clone https://github.com/sahinguclu/Authlama.git
+cd Authlama
 npm install
 npm run dev
 ```
 
----
+Open `http://localhost:3000/` in your browser. The app must be served over localhost or HTTPS for Web Crypto API to work.
 
-## Security
+To create a production build:
+```bash
+npm run build     # outputs to dist/
+npm run preview   # preview the production build
+```
 
 ---
 
